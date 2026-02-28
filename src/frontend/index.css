@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────
+   Moksha Seve – Google Fonts via preconnect
+   ───────────────────────────────────────────────────────── */
+/* Note: Font loading handled via @import below for Playfair Display + Lato */
+
+/* ─────────────────────────────────────────────────────────
+   OKLCH Design Tokens – Moksha Seve
+   Palette: Soft White | Warm Sand | Deep Charcoal | Saffron
+   ───────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Soft White background */
+    --background: 0.978 0.004 75;
+    --foreground: 0.22 0.015 60;
+
+    /* Card = warm sand */
+    --card: 0.915 0.028 72;
+    --card-foreground: 0.22 0.015 60;
+
+    /* Popover */
+    --popover: 0.978 0.004 75;
+    --popover-foreground: 0.22 0.015 60;
+
+    /* Primary = deep charcoal */
+    --primary: 0.22 0.015 60;
+    --primary-foreground: 0.978 0.004 75;
+
+    /* Secondary = warm sand */
+    --secondary: 0.915 0.028 72;
+    --secondary-foreground: 0.22 0.015 60;
+
+    /* Muted */
+    --muted: 0.945 0.016 72;
+    --muted-foreground: 0.5 0.02 65;
+
+    /* Accent = saffron */
+    --accent: 0.68 0.14 60;
+    --accent-foreground: 0.978 0.004 75;
+
+    /* Destructive = urgent red */
+    --destructive: 0.56 0.22 25;
+    --destructive-foreground: 0.978 0.004 75;
+
+    /* Border */
+    --border: 0.87 0.025 72;
+    --input: 0.87 0.025 72;
+    --ring: 0.68 0.14 60;
+
+    /* Charts – saffron family + earthy tones */
+    --chart-1: 0.68 0.14 60;
+    --chart-2: 0.56 0.12 55;
+    --chart-3: 0.72 0.09 75;
+    --chart-4: 0.45 0.11 45;
+    --chart-5: 0.8 0.07 80;
+
+    /* Sidebar */
+    --sidebar: 0.22 0.015 60;
+    --sidebar-foreground: 0.978 0.004 75;
+    --sidebar-primary: 0.68 0.14 60;
+    --sidebar-primary-foreground: 0.978 0.004 75;
+    --sidebar-accent: 0.32 0.015 60;
+    --sidebar-accent-foreground: 0.978 0.004 75;
+    --sidebar-border: 0.32 0.015 60;
+    --sidebar-ring: 0.68 0.14 60;
+
+    /* Custom brand tokens */
+    --saffron: 0.68 0.14 60;
+    --saffron-light: 0.82 0.1 70;
+    --saffron-dark: 0.52 0.16 55;
+    --sand: 0.915 0.028 72;
+    --sand-dark: 0.87 0.035 68;
+    --charcoal: 0.22 0.015 60;
+    --cream: 0.978 0.004 75;
+    --urgent-red: 0.56 0.22 25;
+    --urgent-red-light: 0.88 0.08 25;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: "Playfair Display", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   Utility classes
+   ───────────────────────────────────────────────────────── */
+@layer utilities {
+  .font-serif-display {
+    font-family: "Playfair Display", serif;
+  }
+
+  .font-body {
+    font-family: "Outfit", sans-serif;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(
+      to bottom,
+      oklch(0.1 0.01 50 / 0.6) 0%,
+      oklch(0.12 0.015 55 / 0.75) 50%,
+      oklch(0.08 0.01 45 / 0.85) 100%
+    );
+  }
+
+  .section-fade-in {
+    animation: fadeInUp 0.7s ease-out both;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .nav-link-hover {
+    position: relative;
+  }
+
+  .nav-link-hover::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: oklch(var(--saffron));
+    transition: width 0.25s ease;
+  }
+
+  .nav-link-hover:hover::after {
+    width: 100%;
+  }
+
+  .counter-value {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
